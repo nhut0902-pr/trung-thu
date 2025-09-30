@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tết Trung Thu - Lễ Hội Trăng Rằm</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="creative-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌕</text></svg>">
+</head>
+<body>
+    <!-- Music Control -->
+    <div class="music-control">
+        <button id="musicToggle" class="music-btn" title="Phát/Tạm dừng nhạc nền">
+            <span class="music-icon">🎵</span>
+        </button>
+        <div class="volume-control">
+            <input type="range" id="volumeSlider" min="0" max="100" value="30" class="volume-slider">
+        </div>
+        <div class="music-upload">
+            <input type="file" id="musicUpload" accept="audio/*" style="display: none;">
+            <button id="uploadMusicBtn" class="upload-btn" title="Tải lên file MP3">
+                📁
+            </button>
+        </div>
+        <div class="music-debug">
+            <button id="debugMusicBtn" class="debug-btn" title="Kiểm tra trạng thái nhạc">
+                🔍
+            </button>
+        </div>
+        <div class="music-info" id="musicInfo">nhac trung thu.mp3</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="moon-icon">🌕</span>
+                <span>Trung Thu</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#story">Truyền thuyết</a></li>
+                <li><a href="#traditions">Truyền thống</a></li>
+                <li><a href="#gallery">Hình ảnh</a></li>
+                <li><a href="#game">Trò chơi</a></li>
+                <li><a href="#creative">Sáng tạo</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="floating-lanterns">
+                    <div class="lantern">🏮</div>
+                    <div class="lantern">🏮</div>
+                    <div class="lantern">🏮</div>
+                </div>
+                <h1 class="hero-title">Tết Trung Thu</h1>
+                <p class="hero-subtitle">Lễ hội của ánh trăng và tình yêu thương</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <h3 class="countdown-title">🌕 Đếm ngược đến Trung Thu 2025 🌕</h3>
+                    <div class="countdown-timer">
+                        <div class="time-unit">
+                            <span class="time-number" id="days">00</span>
+                            <span class="time-label">Ngày</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="hours">00</span>
+                            <span class="time-label">Giờ</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="minutes">00</span>
+                            <span class="time-label">Phút</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="seconds">00</span>
+                            <span class="time-label">Giây</span>
+                        </div>
+                    </div>
+                    <div class="countdown-message" id="countdownMessage"></div>
+                </div>
+                <div class="moon-phases">
+                    <span class="moon-phase">🌑</span>
+                    <span class="moon-phase">🌓</span>
+                    <span class="moon-phase">🌕</span>
+                    <span class="moon-phase">🌗</span>
+                    <span class="moon-phase">🌑</span>
+                </div>
+                <button class="cta-button" onclick="scrollToSection('story')">Khám phá ngay</button>
+            </div>
+            <div class="hero-decoration">
+                <div class="stars">
+                    <span class="star">⭐</span>
+                    <span class="star">✨</span>
+                    <span class="star">⭐</span>
+                    <span class="star">✨</span>
+                    <span class="star">⭐</span>
+                </div>
+                <div class="watermark">@Nhutcoder</div>
+            </div>
+        </section>
+
+        <section id="story" class="story-section">
+            <div class="container">
+                <h2 class="section-title">Truyền thuyết Chú Cuội</h2>
+                <div class="story-content">
+                    <div class="story-text">
+                        <p class="story-intro">
+                            Ngày xưa, có một chàng trai tên Cuội sống cùng mẹ già trong một ngôi làng nhỏ. 
+                            Cuội là người con hiếu thảo, luôn chăm sóc mẹ chu đáo.
+                        </p>
+                        <div class="story-chapters">
+                            <div class="chapter">
+                                <h3>🌿 Cây Đa Thần</h3>
+                                <p>Một ngày, Cuội tìm thấy một cây đa nhỏ có phép màu - có thể hồi sinh người chết. 
+                                Cuội cẩn thận trồng và chăm sóc cây với nước tinh khiết.</p>
+                            </div>
+                            <div class="chapter">
+                                <h3>💧 Lời Cảnh Báo</h3>
+                                <p>Thần cây đã cảnh báo: "Tuyệt đối không được tưới nước bẩn cho cây, 
+                                nếu không cây sẽ bay lên trời và không bao giờ trở lại."</p>
+                            </div>
+                            <div class="chapter">
+                                <h3>🌙 Bay Lên Trăng</h3>
+                                <p>Một lần, vợ Cuội vô tình tưới nước bẩn. Cây đa liền bay lên trời, 
+                                Cuội ôm chặt gốc cây và cùng bay lên mặt trăng, nơi anh vẫn đang sống đến ngày nay.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-visual">
+                        <div class="moon-illustration">
+                            <div class="moon-surface">
+                                <div class="cuoi-character">🧙‍♂️</div>
+                                <div class="banyan-tree">🌳</div>
+                                <div class="moon-craters"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="traditions" class="traditions-section">
+            <div class="container">
+                <h2 class="section-title">Truyền thống Trung Thu</h2>
+                <div class="traditions-grid">
+                    <div class="tradition-card">
+                        <div class="tradition-icon">🥮</div>
+                        <h3>Bánh Trung Thu</h3>
+                        <p>Bánh trung thu là món ăn truyền thống không thể thiếu, tượng trưng cho sự đoàn viên và trọn vẹn. 
+                        Có nhiều loại như bánh nướng, bánh dẻo với nhân đậu xanh, thịt, trứng muối.</p>
+                    </div>
+                    <div class="tradition-card">
+                        <div class="tradition-icon">🏮</div>
+                        <h3>Đèn Lồng</h3>
+                        <p>Trẻ em thích thú với các loại đèn lồng đầy màu sắc. Đèn ông sao, đèn con cá, 
+                        đèn ngôi sao tạo nên không khí rộn ràng trong đêm trung thu.</p>
+                    </div>
+                    <div class="tradition-card">
+                        <div class="tradition-icon">🎭</div>
+                        <h3>Múa Lân</h3>
+                        <p>Múa lân là hoạt động văn hóa truyền thống, mang lại may mắn và xua đuổi tà ma. 
+                        Tiếng trống, tiếng chiêng vang vọng khắp phố phường.</p>
+                    </div>
+                    <div class="tradition-card">
+                        <div class="tradition-icon">👨‍👩‍👧‍👦</div>
+                        <h3>Đoàn Viên</h3>
+                        <p>Trung thu là dịp gia đình sum họp, ngắm trăng cùng nhau. 
+                        Mọi người chia sẻ bánh trung thu và kể những câu chuyện cổ tích.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">Khoảnh khắc Trung Thu</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🌕</span>
+                            <p>Trăng tròn đêm rằm</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🏮</span>
+                            <p>Đèn lồng rực rỡ</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🥮</span>
+                            <p>Bánh trung thu thơm ngon</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">👨‍👩‍👧‍👦</span>
+                            <p>Gia đình sum vầy</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🎭</span>
+                            <p>Múa lân truyền thống</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🌃</span>
+                            <p>Đêm trung thu lung linh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game" class="game-section">
+            <div class="container">
+                <h2 class="section-title">Trò chơi tìm Chú Cuội</h2>
+                <div class="game-content">
+                    <div class="game-info">
+                        <div class="game-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Điểm số:</span>
+                                <span class="stat-value" id="gameScore">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Thời gian:</span>
+                                <span class="stat-value" id="gameTime">60</span>s
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tìm thấy:</span>
+                                <span class="stat-value" id="foundCount">0</span>/10
+                            </div>
+                        </div>
+                        <button id="startGameBtn" class="game-start-btn">🎮 Bắt đầu chơi</button>
+                        <button id="resetGameBtn" class="game-reset-btn" style="display: none;">🔄 Chơi lại</button>
+                    </div>
+                    
+                    <div class="game-area">
+                        <div class="moon-game-surface">
+                            <div class="game-message" id="gameMessage">Nhấn "Bắt đầu chơi" để tìm Chú Cuội trên mặt trăng!</div>
+                            <!-- Chú Cuội will be dynamically added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="game-instructions">
+                        <h4>🎯 Cách chơi:</h4>
+                        <ul>
+                            <li>👁️ Tìm và click vào Chú Cuội khi anh ấy xuất hiện</li>
+                            <li>⏱️ Bạn có 60 giây để tìm 10 lần</li>
+                            <li>🎆 Mỗi lần tìm thấy được 100 điểm</li>
+                            <li>🏆 Chơi nhanh để đạt điểm cao nhất!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="creative" class="creative-section">
+            <div class="container">
+                <h2 class="section-title">Khu vực sáng tạo</h2>
+                <div class="creative-tabs">
+                    <button class="tab-btn active" data-tab="wishes">🏮 Viết lời chúc</button>
+                    <button class="tab-btn" data-tab="ecard">💬 Thiệp điện tử</button>
+                    <button class="tab-btn" data-tab="coloring">🎨 Tô màu</button>
+                    <button class="tab-btn" data-tab="photo">📷 Khung ảnh</button>
+                </div>
+
+                <!-- Lantern Wishes Tab -->
+                <div id="wishes-tab" class="tab-content active">
+                    <h3 class="tab-title">🏮 Viết lời chúc lên đèn lồng</h3>
+                    <div class="wishes-container">
+                        <div class="lantern-display">
+                            <div class="lantern-body">
+                                <div class="lantern-top"></div>
+                                <div class="lantern-main">
+                                    <div class="wish-text" id="wishDisplay">Viết lời chúc của bạn...</div>
+                                </div>
+                                <div class="lantern-bottom"></div>
+                                <div class="lantern-handle"></div>
+                            </div>
+                        </div>
+                        <div class="wishes-controls">
+                            <textarea id="wishInput" placeholder="Viết lời chúc Trung Thu của bạn...
+Ví dụ: Chúc gia đình sum vầy, hạnh phúc bên nhau!"></textarea>
+                            <div class="wish-buttons">
+                                <button id="addWishBtn" class="wish-btn">✨ Thêm lời chúc</button>
+                                <button id="randomWishBtn" class="wish-btn secondary">🎲 Chúc ngẫu nhiên</button>
+                                <button id="saveWishBtn" class="wish-btn success">💾 Lưu ảnh</button>
+                            </div>
+                            <div class="wishes-gallery">
+                                <h4>Lời chúc đã viết:</h4>
+                                <div class="saved-wishes" id="savedWishes"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-Card Creator Tab -->
+                <div id="ecard-tab" class="tab-content">
+                    <h3 class="tab-title">💬 Thiết kế thiệp điện tử</h3>
+                    <div class="ecard-container">
+                        <div class="ecard-canvas-container">
+                            <canvas id="ecardCanvas" width="400" height="300"></canvas>
+                            <div class="ecard-preview" id="ecardPreview">
+                                <div class="ecard-bg" id="ecardBg">
+                                    <div class="ecard-decorations">
+                                        <span class="decoration moon">🌕</span>
+                                        <span class="decoration lantern">🏮</span>
+                                        <span class="decoration cake">🥮</span>
+                                    </div>
+                                    <div class="ecard-content">
+                                        <h3 class="ecard-title" id="ecardTitle">Chúc mừng Trung Thu</h3>
+                                        <p class="ecard-message" id="ecardMessage">Chúc bạn và gia đình một mùa Trung Thu ấm áp, tràn đầy niềm vui!</p>
+                                        <div class="ecard-signature" id="ecardSignature">Từ: Bạn của bạn</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ecard-controls">
+                            <div class="control-group">
+                                <label>Tiêu đề:</label>
+                                <input type="text" id="titleInput" value="Chúc mừng Trung Thu">
+                            </div>
+                            <div class="control-group">
+                                <label>Lời chúc:</label>
+                                <textarea id="messageInput">Chúc bạn và gia đình một mùa Trung Thu ấm áp, tràn đầy niềm vui!</textarea>
+                            </div>
+                            <div class="control-group">
+                                <label>Chữ ký:</label>
+                                <input type="text" id="signatureInput" value="Từ: Bạn của bạn">
+                            </div>
+                            <div class="control-group">
+                                <label>Nền:</label>
+                                <div class="bg-options">
+                                    <button class="bg-btn active" data-bg="gradient1">🌙</button>
+                                    <button class="bg-btn" data-bg="gradient2">🌕</button>
+                                    <button class="bg-btn" data-bg="gradient3">✨</button>
+                                    <button class="bg-btn" data-bg="gradient4">🏮</button>
+                                </div>
+                            </div>
+                            <div class="ecard-buttons">
+                                <button id="previewEcardBtn" class="ecard-btn">👁️ Xem trước</button>
+                                <button id="downloadEcardBtn" class="ecard-btn success">💾 Tải xuống</button>
+                                <button id="shareEcardBtn" class="ecard-btn secondary">📤 Chia sẻ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coloring Tab -->
+                <div id="coloring-tab" class="tab-content">
+                    <h3 class="tab-title">🎨 Trang tô màu Trung Thu</h3>
+                    <div class="coloring-container">
+                        <div class="coloring-canvas-container">
+                            <canvas id="coloringCanvas" width="500" height="400"></canvas>
+                            <div class="coloring-templates">
+                                <button class="template-btn active" data-template="lantern">🏮 Đèn lồng</button>
+                                <button class="template-btn" data-template="mooncake">🥮 Bánh Trung Thu</button>
+                                <button class="template-btn" data-template="moon">🌕 Mặt trăng</button>
+                            </div>
+                        </div>
+                        <div class="coloring-tools">
+                            <div class="color-palette">
+                                <div class="color-btn active" data-color="#ff0000" style="background: #ff0000"></div>
+                                <div class="color-btn" data-color="#00ff00" style="background: #00ff00"></div>
+                                <div class="color-btn" data-color="#0000ff" style="background: #0000ff"></div>
+                                <div class="color-btn" data-color="#ffff00" style="background: #ffff00"></div>
+                                <div class="color-btn" data-color="#ff00ff" style="background: #ff00ff"></div>
+                                <div class="color-btn" data-color="#00ffff" style="background: #00ffff"></div>
+                                <div class="color-btn" data-color="#ffa500" style="background: #ffa500"></div>
+                                <div class="color-btn" data-color="#800080" style="background: #800080"></div>
+                                <div class="color-btn" data-color="#ffc0cb" style="background: #ffc0cb"></div>
+                                <div class="color-btn" data-color="#000000" style="background: #000000"></div>
+                            </div>
+                            <div class="brush-tools">
+                                <label>Kích thước cọt:</label>
+                                <input type="range" id="brushSize" min="2" max="20" value="8">
+                            </div>
+                            <div class="coloring-buttons">
+                                <button id="clearColoringBtn" class="coloring-btn">🗑️ Xóa</button>
+                                <button id="saveColoringBtn" class="coloring-btn success">💾 Lưu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Frame Tab -->
+                <div id="photo-tab" class="tab-content">
+                    <h3 class="tab-title">📷 Khung ảnh Trung Thu</h3>
+                    <div class="photo-container">
+                        <div class="camera-container">
+                            <video id="cameraVideo" autoplay playsinline></video>
+                            <canvas id="photoCanvas" width="400" height="300"></canvas>
+                            <div class="photo-frame-overlay" id="frameOverlay">
+                                <div class="frame-decoration top-left">🏮</div>
+                                <div class="frame-decoration top-right">🌕</div>
+                                <div class="frame-decoration bottom-left">🥮</div>
+                                <div class="frame-decoration bottom-right">✨</div>
+                                <div class="frame-text">🌕 Trung Thu 2025 🌕</div>
+                            </div>
+                        </div>
+                        <div class="photo-controls">
+                            <div class="frame-options">
+                                <button class="frame-btn active" data-frame="classic">🏮 Classic</button>
+                                <button class="frame-btn" data-frame="modern">✨ Modern</button>
+                                <button class="frame-btn" data-frame="cute">🥰 Cute</button>
+                                <button class="frame-btn" data-frame="elegant">🌙 Elegant</button>
+                            </div>
+                            <div class="photo-buttons">
+                                <button id="startCameraBtn" class="photo-btn">📹 Bật camera</button>
+                                <button id="takePictureBtn" class="photo-btn success" disabled>📸 Chụp ảnh</button>
+                                <button id="downloadPhotoBtn" class="photo-btn secondary" disabled>💾 Tải xuống</button>
+                            </div>
+                            <div class="photo-gallery">
+                                <h4>Các ảnh đã chụp:</h4>
+                                <div class="captured-photos" id="capturedPhotos"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌕 Trung Thu</h3>
+                    <p>Lễ hội truyền thống của người Việt Nam, mang đến niềm vui và sự đoàn viên cho mọi gia đình.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên kết</h4>
+                    <ul>
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#story">Truyền thuyết</a></li>
+                        <li><a href="#traditions">Truyền thống</a></li>
+                        <li><a href="#gallery">Hình ảnh</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Chúc mừng</h4>
+                    <p>🌕 Chúc mọi nhà trung thu vui vẻ, đoàn viên hạnh phúc!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tác giả</h4>
+                    <p>👨‍💻 <strong>@Nhutcoder</strong></p>
+                    <p>Developed with passion for Vietnamese culture</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Tết Trung Thu. Được tạo với ❤️ vì văn hóa Việt Nam.</p>
+                <p class="creator-info">Created by <strong>@Nhutcoder</strong> 👨‍💻</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
